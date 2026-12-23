@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>籃球戰績排行</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d0e14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="籃球戰績">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0e14;--ink:#fff;--mute:#b3b6c4;--line:#2a2d3a;--card:#191b25;--ball:#ff7a26;--num:"Barlow Condensed","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding:0 16px}[hidden]{display:none!important}i{font-style:normal}
+.j{display:block;width:100%;overflow:visible}.j text{font:800 34px "Barlow Condensed",sans-serif;fill:#fff}
+.lg{aspect-ratio:1;border-radius:50%;background:#fff;position:relative}.lg img{position:absolute;left:4%;top:4%;width:92%;height:92%;object-fit:contain}
+header{position:relative;height:350px;overflow:hidden;background:#0d0e14}
+#art{position:absolute;inset:0;width:100%;height:100%}
+.beam{transform-origin:50% 0;transform-box:fill-box;animation:sway 7s ease-in-out infinite alternate}.beam.b2{animation-delay:-4s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.ball{position:absolute;width:210px;right:-34px;top:16px;animation:hang 2.6s ease-in-out infinite alternate}
+@keyframes hang{from{transform:translateY(-6px)}to{transform:translateY(12px)}}
+.seam{transform-origin:100px 100px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ember{position:absolute;bottom:20px;width:4px;height:4px;border-radius:50%;background:#ffb27a;animation:rise 4s linear infinite;opacity:0}
+@keyframes rise{10%{opacity:1}100%{transform:translate(30px,-280px);opacity:0}}
+header::after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(#0d0e1400,#0d0e14e6 72%,#0d0e14)}
+header .in{position:absolute;inset:auto 0 62px;z-index:1}
+h1{font-size:16px;font-weight:700;margin:0}
+#lead{font-size:clamp(42px,12.5vw,84px);font-weight:900;line-height:1.08;letter-spacing:-.02em;transform:skewX(-7deg);transform-origin:0 100%;text-shadow:0 4px 24px #000a;animation:in .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes in{from{transform:skewX(-7deg) translateX(-60px);opacity:0}}
+main{position:relative;z-index:2;margin-top:-46px!important}
+h2{font-size:26px;font-weight:900;margin:0;transform:skewX(-7deg);transform-origin:0 100%}p{margin:2px 0 14px;color:var(--mute);font-size:14px}
+section{margin-top:44px}#entry{margin-top:0}
+select{appearance:none;width:100%;height:52px;font:700 17px "Noto Sans TC",sans-serif;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center;border:0;border-radius:14px 14px 0 0;padding:0 44px 0 18px}
+.vs{display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:#fff}
+.vs label{display:block;position:relative;padding:18px 10px 20px;text-align:center;background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--a) 72%,#fff),var(--a) 46%,color-mix(in srgb,var(--a) 45%,#000))}
+.vs label:first-child{clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);margin-right:-12px;padding-right:22px}
+#ap{clip-path:polygon(26px 0,100% 0,100% 100%,0 100%);margin-left:-12px;padding-left:22px}
+.vs .j{width:98px;margin:auto;filter:drop-shadow(0 10px 10px #0007)}
+.vs .nm{display:block;font-size:24px;font-weight:900;line-height:1.2;margin:10px 0;text-shadow:0 2px 6px #0008}
+.vs input{display:block;width:122px;max-width:100%;height:84px;margin:auto;text-align:center;font:italic 800 68px/1 var(--num);border:2px solid #ffffff8c;border-radius:12px;background:#0b0c12d9;color:#fff;padding:0}
+.vs input::placeholder{color:#7d8191}.vs input:focus{outline:3px solid #fff;outline-offset:2px}
+.x{position:absolute;left:50%;top:84px;transform:translate(-50%,-50%) skewX(-7deg);font:italic 800 46px/1 var(--num);text-shadow:0 0 14px #000,0 2px 4px #000;z-index:1}
+button{font:900 18px "Noto Sans TC",sans-serif;color:var(--ink);border:0;cursor:pointer}
+.act{display:flex}.act button{height:62px}#save{flex:1;background:var(--ball);color:#160a02;font-size:21px;border-radius:0 0 14px 14px}#save:active{filter:brightness(1.12)}#save:disabled{opacity:.6}
+#clear{background:#2a2d3a;padding:0 18px;font-size:16px;order:-1;border-radius:0 0 0 14px}#clear:not([hidden])+*,.act:has(#clear:not([hidden])) #save{border-radius:0 0 14px 0}
+#msg{margin:12px 0 0;color:var(--ink);font-size:16px}#msg:empty{display:none}
+.sy{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute);margin-top:4px}#retry{background:none;font-size:14px;font-weight:700;min-height:44px;text-decoration:underline;flex:none;padding:0}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#pod{list-style:none;margin:22px 0 14px;padding:0;display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:end;text-align:center;gap:6px}
+#pod .p1{order:2}#pod .p2{order:1}#pod .p3{order:3}#pod .j{width:74px;margin:0 auto 6px;filter:drop-shadow(0 8px 10px #000a)}#pod .p1 .j{width:104px}
+#pod b{display:block;font-size:19px;font-weight:900;line-height:1.2}#pod .p1 b{font-size:24px}.rec{font:italic 800 26px/1.1 var(--num)}#pod small{display:block;font-size:13px;color:var(--mute)}
+.step{margin-top:8px;font:italic 800 60px/1 var(--num);padding-top:10px;height:84px;border-radius:8px 8px 0 0;background:linear-gradient(var(--a),color-mix(in srgb,var(--a) 35%,#0d0e14));border-top:5px solid var(--b)}.p1 .step{height:128px;font-size:92px}.p3 .step{height:66px;font-size:48px;padding-top:6px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}th{font-size:13px;font-weight:400;color:var(--mute);text-align:right;padding:0 12px 0 4px;white-space:nowrap}
+td{background:var(--card);padding:9px 12px 9px 4px;text-align:right;white-space:nowrap}td:not(.t){font:italic 800 27px/1 var(--num)}
+td:first-child{border-radius:10px 0 0 10px;background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--a) 72%,var(--card)));text-align:center;padding:4px;width:44px;font-size:30px!important}
+.t{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 72%,var(--card)),var(--card) 62%)!important}td:last-child{border-radius:0 10px 10px 0;width:62px}
+th:nth-child(2),.t{text-align:left;white-space:normal}.t>div{display:flex;align-items:center;gap:12px}.t .j{width:44px;flex:none}
+.t b{font-size:19px;font-weight:900;line-height:1.25}.t small{display:block;font-size:13px;line-height:1.4;color:#d3d5de;overflow-wrap:anywhere}
+.t small span{display:inline-block}.out{--card:#14151c}.out .j{opacity:.6}.out td:not(.t){color:var(--mute)}.tag{font-size:13px;background:#0b0c12b3;border-radius:4px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+.scroll{overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px 12px;scroll-padding:16px}
+.br{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(178px,1fr);gap:26px}.col{display:flex;flex-direction:column;scroll-snap-align:start}.col h3{font-size:16px;margin:4px 0 8px}
+.r{flex:1;display:flex;flex-direction:column}.li{display:grid;gap:14px}.cell{flex:1;display:flex;align-items:center;position:relative;padding:5px 0}
+.br .col:not(:last-child) .cell::after{content:"";position:absolute;left:100%;width:13px;height:50%;border-right:2px solid #565b70}
+.br .col:not(:last-child) .cell:nth-child(odd)::after{top:50%;border-top:2px solid #565b70;border-radius:0 8px 0 0}.br .col:not(:last-child) .cell:nth-child(even)::after{bottom:50%;border-bottom:2px solid #565b70;border-radius:0 0 8px}
+.br .col:not(:first-child) .cell::before{content:"";position:absolute;right:100%;width:13px;top:50%;border-top:2px solid #565b70}
+.g,button.g{display:block;width:100%;text-align:left;font-weight:700;font-size:16px;background:var(--card);border-radius:10px;padding:0;overflow:hidden}
+.g>div{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px 0 8px;background:linear-gradient(90deg,var(--a),#0000 74%)}.g>div+div{border-top:1px solid #0d0e14}
+.n{display:flex;align-items:center;gap:9px}.g .j{width:26px;flex:none}.s{font:italic 800 26px/1 var(--num)}.g .w{font-weight:900}.g .w .s{color:var(--ball)}.g .l{opacity:.62}.g .q{background:none;color:var(--mute);font-weight:400}i.j{height:26px;border:1.5px dashed #5b5f70;border-radius:7px}
+#tip{margin-top:52px;padding:40px 0 56px;background:#191b25}
+#duel{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:16px 0;border-radius:14px;overflow:hidden;background:#fff}
+.side{padding:30px 10px 22px;text-align:center;background:radial-gradient(circle at 50% 36%,color-mix(in srgb,var(--a) 70%,#fff),var(--a) 48%,color-mix(in srgb,var(--a) 38%,#000))}
+.side:first-child{clip-path:polygon(0 0,100% 0,calc(100% - 44px) 100%,0 100%);margin-right:-20px;padding-right:34px}.side:last-child{clip-path:polygon(44px 0,100% 0,100% 100%,0 100%);margin-left:-20px;padding-left:34px}
+.side .j{width:min(100%,170px);margin:auto;transform:rotate(-7deg);filter:drop-shadow(0 16px 14px #0008)}.side:last-child .j{transform:rotate(7deg)}
+.side b{display:block;font-size:clamp(28px,8vw,46px);font-weight:900;line-height:1.1;margin-top:18px;text-shadow:0 3px 10px #0009}
+#duel .x{top:46%;font-size:clamp(76px,20vw,120px)}.end{grid-column:1/-1;background:var(--card);padding:40px 16px;font-size:28px;font-weight:900;text-align:center}
+#why{color:var(--ink);font-size:16px}
+#tape div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;padding:6px 0;color:var(--mute)}#tape b{font:italic 800 42px/1 var(--num);color:var(--mute)}#tape .hi{color:var(--ball)}
+#see{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}#see li{background:#242735;border-radius:12px;padding:14px 16px}#see b{display:block;font-size:18px;font-weight:900;margin-bottom:2px}
+#flash{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--a) 65%,#fff),var(--a) 45%,color-mix(in srgb,var(--a) 35%,#000));z-index:9;pointer-events:none;visibility:hidden;font-weight:900}
+#wj{width:min(52vw,250px);filter:drop-shadow(0 20px 20px #0009)}#win{font-size:clamp(56px,18vw,130px);line-height:1.1;margin-top:16px;text-shadow:0 4px 16px #0009}#pts{font:italic 800 clamp(64px,20vw,150px)/1 var(--num)}
+#flash.go{animation:slam 1.9s cubic-bezier(.2,.9,.2,1)}
+@keyframes slam{0%{visibility:visible;clip-path:polygon(0 0,0 0,0 100%,0 100%)}18%,80%{visibility:visible;clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}100%{visibility:visible;clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%)}}
+@media(min-width:900px){header{height:440px}.ball{width:330px;right:calc(50% - 520px);top:20px}header .in{bottom:84px}.two{display:grid;grid-template-columns:420px 1fr;gap:36px;align-items:start}.two #board{margin-top:58px}#entry{position:sticky;top:16px}.br{gap:36px}.br .col .cell::after,.br .col .cell::before{width:18px!important}.side .j{width:200px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;min-height:52px;background:var(--card);border-radius:14px 14px 0 0;padding:0 6px 0 18px;font-weight:700;font-size:17px;gap:8px}.top span{flex:1}.top select{background-color:#0000;padding-left:0;margin-left:-2px;border-radius:0}
+.lk{background:none;font-size:15px;font-weight:700;min-height:44px;padding:0 12px;text-decoration:underline}
+.vs select{width:auto;max-width:100%;height:48px;margin:6px auto;padding:0 26px 0 6px;background-color:#0000;background-position:right 6px center;font-size:23px;font-weight:900;text-align:center;text-align-last:center;text-shadow:0 2px 6px #0008}.vs select:disabled{padding:0 6px;background-image:none;opacity:1;color:#fff}.vs option{color:#fff;background:#191b25;font-size:16px}
+#tip{margin-top:44px;padding:36px 0 44px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:12px}
+#log{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}#log .cap{display:block;font-size:13px;font-weight:400;color:var(--mute);background:none;height:auto;padding:7px 12px}
+.sd{font:italic 800 17px/1 var(--num);color:#fffc;min-width:12px}
+.cta{display:block;width:100%;height:60px;border-radius:14px;background:var(--ball);color:#160a02;font-size:20px}.cta:disabled{opacity:.5}
+.box{background:var(--card);border-radius:14px;padding:18px;margin-top:12px}.box p{color:var(--ink);font-size:16px}.box label{display:block;font-size:14px;color:var(--mute);margin-bottom:14px}.box select{margin-top:4px;background-color:#2a2d3a;border-radius:10px}
+.box ul{list-style:none;padding:0;margin:0 0 16px}.box li{display:flex;align-items:center;gap:9px;padding:7px 0;font-weight:700}.box li .j{width:32px;flex:none}.box li i{color:var(--mute);font-weight:400;margin:0 2px}
+.champ{display:flex;align-items:center;gap:18px;border-radius:14px;padding:22px;background:linear-gradient(110deg,var(--a),color-mix(in srgb,var(--a) 35%,#000))}.champ .j{width:96px;flex:none}.champ b{display:block;font-size:30px;font-weight:900;line-height:1.15}
+#past{display:grid;gap:10px}#past button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:12px;padding:12px 16px;background:linear-gradient(90deg,var(--a),var(--card) 74%)}#past .j{width:48px;flex:none}#past small{display:block;font-weight:400;font-size:14px;color:#d3d5de}
+main+*{position:relative}.in.low{margin-top:0}
+#form.off .vs,#form.off .act{display:none}#form.off .top{border-radius:14px}
+#gate{width:min(360px,calc(100vw - 32px));border:0;border-radius:18px;padding:24px;background:var(--card);color:var(--ink)}#gate::backdrop{background:#000b}#gate h2{margin:0}#gate p{margin:8px 0 16px}#gate input{display:block;width:100%;height:56px;border-radius:12px;border:2px solid #ffffff59;background:#0b0c12;color:#fff;font-size:20px;padding:0 16px;margin-bottom:12px}#gate .lk{display:block;margin:6px auto 0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fold" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".22" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#000" stop-opacity=".06"/><stop offset=".68" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs></svg>
+<header>
+<svg id="art" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+<linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5c2c12"/><stop offset=".5" stop-color="#b8662c"/><stop offset="1" stop-color="#70371a"/></linearGradient>
+<linearGradient id="lite" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff3df" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></linearGradient>
+<radialGradient id="pool"><stop offset="0" stop-color="#ffe2b8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/></radialGradient>
+<pattern id="crowd" width="26" height="20" patternUnits="userSpaceOnUse" patternTransform="scale(.55)"><circle cx="7" cy="8" r="4.500" fill="#2b2e40"/><circle cx="20" cy="15" r="4.500" fill="#222434"/><circle cx="19" cy="4" r="1" fill="#8d93b3"/></pattern></defs>
+<rect width="800" height="440" fill="#12131c"/><rect y="90" width="800" height="164" fill="url(#crowd)"/><rect y="236" width="800" height="16" fill="#ff7a26"/>
+<rect y="250" width="800" height="190" fill="url(#wood)"/><g stroke="#3f1d0a" stroke-opacity=".45" stroke-width="1.500"><path d="M64 250L-1280 440" /><path d="M85 250L-1175 440" /><path d="M106 250L-1070 440" /><path d="M127 250L-965 440" /><path d="M148 250L-860 440" /><path d="M169 250L-755 440" /><path d="M190 250L-650 440" /><path d="M211 250L-545 440" /><path d="M232 250L-440 440" /><path d="M253 250L-335 440" /><path d="M274 250L-230 440" /><path d="M295 250L-125 440" /><path d="M316 250L-20 440" /><path d="M337 250L85 440" /><path d="M358 250L190 440" /><path d="M379 250L295 440" /><path d="M400 250L400 440" /><path d="M421 250L505 440" /><path d="M442 250L610 440" /><path d="M463 250L715 440" /><path d="M484 250L820 440" /><path d="M505 250L925 440" /><path d="M526 250L1030 440" /><path d="M547 250L1135 440" /><path d="M568 250L1240 440" /><path d="M589 250L1345 440" /><path d="M610 250L1450 440" /><path d="M631 250L1555 440" /><path d="M652 250L1660 440" /><path d="M673 250L1765 440" /><path d="M694 250L1870 440" /><path d="M715 250L1975 440" /><path d="M736 250L2080 440" /></g>
+<g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4"><path d="M330 252L290 340H510L470 252"/><ellipse cx="400" cy="340" rx="110" ry="26"/><path d="M196 252Q150 420 400 420T604 252"/></g>
+<ellipse cx="400" cy="335" rx="330" ry="80" fill="url(#pool)"/>
+<path class="beam" d="M210 0H230L400 380H90Z" fill="url(#lite)" opacity=".5"/><path class="beam b2" d="M430 0H450L640 380H300Z" fill="url(#lite)" opacity=".5"/>
+<g fill="#fff"><circle cx="220" cy="4" r="12"/><circle cx="440" cy="4" r="12"/></g></svg>
+<i class="ember" style="left:12%"></i><i class="ember" style="left:34%;animation-delay:-1.3s"></i><i class="ember" style="left:58%;animation-delay:-2.6s"></i><i class="ember" style="left:80%;animation-delay:-3.400s"></i>
+<svg class="ball" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="bg" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#ffc08a"/><stop offset=".3" stop-color="#f77b27"/><stop offset=".7" stop-color="#b8430c"/><stop offset="1" stop-color="#4a1503"/></radialGradient><radialGradient id="sh" cx=".34" cy=".26" r=".85"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0500" stop-opacity=".7"/></radialGradient><pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.500" cy="1.500" r=".9" fill="#5a1d04" fill-opacity=".45"/><circle cx="4" cy="4" r=".9" fill="#5a1d04" fill-opacity=".45"/></pattern></defs>
+<circle cx="100" cy="100" r="96" fill="url(#bg)"/><circle cx="100" cy="100" r="96" fill="url(#dot)"/><g class="seam" fill="none" stroke="#1d0a04" stroke-width="5"><path d="M4 100Q100 78 196 100M100 4Q124 100 100 196M34 31Q92 92 40 175M166 31Q124 100 160 175"/></g><circle cx="100" cy="100" r="96" fill="url(#sh)"/></svg>
+<div class="in"><h1><span id="done">籃球戰績排行</span></h1><div id="lead" role="status">載入中</div></div></header>
+<main class="in"><div class="two"><section id="entry" aria-label="輸入比分">
+<form id="form" autocomplete="off"><div class="top"><span id="cap">輸入比分</span><select id="pick" aria-label="選擇系列賽" hidden></select><button class="lk" id="quit" type="button" hidden>取消修改</button></div>
+<div class="vs"><label id="hp"><span id="hj"></span><select id="hn" aria-label="左邊球隊"></select><input id="hs" aria-label="左邊球隊得分" placeholder="0" aria-describedby="msg" inputmode="numeric" pattern="[0-9]*" maxlength="3"></label><label id="ap"><span id="aj"></span><select id="an" aria-label="右邊球隊"></select><input id="as" aria-label="右邊球隊得分" placeholder="0" aria-describedby="msg" inputmode="numeric" pattern="[0-9]*" maxlength="3"></label><i class="x" aria-hidden="true">VS</i></div>
+<div class="act"><button id="save">儲存比分</button><button id="clear" type="button" hidden>刪除</button></div></form><p id="msg" role="status"></p>
+<div class="sy"><span id="sync">連線中</span><button id="retry" type="button" hidden>重新讀取</button></div></section>
+<section id="board"><div class="hd"><h2 id="rt">排行榜</h2><button class="lk" id="back" type="button" hidden>回到本季</button></div><p>依勝率排名，相同時依序比較勝場、淨勝分、總得分</p><ol id="pod" hidden></ol>
+<table><thead><tr><th><th>球隊<th>勝敗<th>勝率</tr></thead><tbody id="rank"></tbody></table></section></div></main>
+<section id="tip"><div class="in"><h2>建議下一場</h2><div id="duel"></div><p id="why"></p><div id="tape"></div><ul id="see"></ul></div></section>
+<div class="in low"><section id="road" hidden><h2>晉級之路</h2><p id="rule"></p><div class="scroll" id="games" tabindex="0" role="region" aria-label="季後賽對戰圖"></div></section>
+<section id="recent" hidden><div class="hd"><h2>比賽紀錄</h2><button class="lk" id="more" type="button" hidden>顯示全部</button></div><p id="hint"></p><div id="log"></div></section>
+<section id="season"><h2 id="st">賽季</h2><p id="sd"></p><div id="act"></div></section>
+<section id="old" hidden><h2>歷屆冠軍</h2><p>點一季可看當季排行與對戰</p><div id="past"></div></section><div style="height:56px"></div></div>
+<div id="flash" aria-hidden="true"><div id="wj"></div><div id="win"></div><div id="pts"></div></div>
+<dialog id="gate" aria-labelledby="gt"><form method="dialog"><h2 id="gt">輸入密碼</h2><p id="gn"></p><input id="word" type="password" aria-label="密碼" autocomplete="current-password" required><button class="cta" value="ok">確認</button><button class="lk" id="nope" type="button">取消</button></form></dialog>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),NOTES={"賽爾提克": "Jayson Tatum 能裡能外，Paul George 攻守兼備，Mike Conley 負責穩住節奏。", "尼克": "Bruson 擅長關鍵單打，Towns 能拉到外線投射，Anunoby 專守對方主將。", "76人": "Lebron 組織推進，Joel Embiid 主宰低位，Jaylen Brown 從側翼強攻。", "騎士": "James Harden 與 Mitchell 都能自己得分，Mobley 在後方護框。", "熱火": "Giannis 直衝禁區，Adebayo 換防範圍大，Klay Thompson 靠外線拉開空間。", "巫師": "Trae Young 的超遠三分與傳球，搭配 Anthony Davis 的攻守籃下，Middleton 穩定中距離。", "金塊": "Jokic 以傳球串起全隊，與 Murray 的擋拆是主要武器，八村壘補上投射。", "灰狼": "Anthony Edwards 爆發力十足，Lamelo ball 帶快節奏，rudy gobert 鎮守籃下。", "雷霆": "alexander 的切入與中距離很難守，Chet holmgren 護框又能投，Jalen williams 攻守全面。", "拓荒者": "Damian lillard 射程極遠，ja morant 靠速度切入，holiday 是外線防守大將。", "勇士": "curry 的三分改變防守陣型，butler 擅長硬仗，draymond green 負責防守與策應。", "湖人": "Doncic 掌控全場節奏，Austin reaves 是第二持球點，looney 搶籃板與掩護。", "獨行俠": "irving 的單打技巧頂尖，cooper flagg 攻守全能，Lively 吃空中接力與護框。", "火箭": "Durant 幾乎無法封蓋的跳投，Sengun 低位策應，Vanvleet 控場與投三分。", "鵜鶘": "zion williamson 的禁區衝擊力，配上 micheal porter 的外線與 Jalen green 的爆發力。", "馬刺": "wembanyama 的身高與護框改變比賽，fox 速度快，harrison barnes 穩定投射。"};
+// 隊伍縮寫、球衣主色、滾邊色
+const KIT={賽爾提克:['BOS','#0a8045','#ffffff'],尼克:['NYK','#1261cf','#ff7d1f'],'76人':['PHI','#2348b8','#ff3b4f'],騎士:['CLE','#8c1a3c','#ffc23d'],熱火:['MIA','#b50d2e','#ffab33'],巫師:['WAS','#c9203b','#dfe6f2'],金塊:['DEN','#173c70','#ffc933'],灰狼:['MIN','#22548a','#86db45'],雷霆:['OKC','#0b85cf','#ff6a35'],拓荒者:['POR','#c4152f','#ffffff'],勇士:['GSW','#1f4cad','#ffc933'],湖人:['LAL','#5d2da3','#fdbb30'],獨行俠:['DAL','#0c5cc0','#c3d0dc'],火箭:['HOU','#cd1431','#dfe3e8'],鵜鶘:['NOP','#183766','#d4b06a'],馬刺:['SAS','#434a53','#e3e8ec']};
+const kit=n=>KIT[n]||[esc(String(n||'?').slice(0,2)),'#4a4f5a','#cfd4dc'],tone=n=>`--a:${kit(n)[1]};--b:${kit(n)[2]}`;
+const TEAM={BOS:38,NYK:52,PHI:55,CLE:39,MIA:48,WAS:64,DEN:43,MIN:50,OKC:60,POR:57,GSW:44,LAL:47,DAL:42,HOU:45,NOP:40,SAS:59},noLogo=new Set();
+// 官方 logo;載不到時改畫球衣
+const jersey=n=>{const [t,a,b]=kit(n);if(TEAM[t]&&!noLogo.has(t))return `<span class="j lg"><img src="https://cdn.nba.com/logos/nba/16106127${TEAM[t]}/global/L/logo.svg" alt="" data-n="${esc(n)}"></span>`;return `<svg class="j" viewBox="0 0 100 112" aria-hidden="true"><path d="M27 5Q31 35 11 47V104Q50 113 89 104V47Q69 35 73 5L61 3Q50 27 39 3Z" fill="${a}"/><path d="M11 72V104L23 106.300V84ZM89 72V104L77 106.300V84Z" fill="${b}"/><path d="M27 5Q31 35 11 47V104Q50 113 89 104V47Q69 35 73 5L61 3Q50 27 39 3Z" fill="url(#fold)"/><path d="M27 5Q31 35 11 47M73 5Q69 35 89 47M39 3Q50 27 61 3" fill="none" stroke="${b}" stroke-width="5"/><text x="50" y="74" text-anchor="middle">${t}</text></svg>`};
+function standings(names, games) {
+  const S = {};
+  names.forEach(n => S[n] = { name: n, w: 0, l: 0, f: 0, a: 0 });
+  games.forEach(g => {
+    const x = S[g.home], y = S[g.away];
+    if (!x || !y) return;
+    x.f += g.h; x.a += g.v; y.f += g.v; y.a += g.h;
+    if (g.h > g.v) { x.w++; y.l++; } else { y.w++; x.l++; }
+  });
+  const p = t => t.w + t.l ? t.w / (t.w + t.l) : 0;
+  const idle = t => t.w + t.l ? 0 : 1; // 還沒出賽的排在最後
+  const cmp = (x, y) => idle(x) - idle(y) || p(y) - p(x) || y.w - x.w || x.l - y.l || (y.f - y.a) - (x.f - x.a) || y.f - x.f;
+  const R = Object.values(S).sort(cmp);
+  R.forEach((t, i) => { t.pct = p(t); t.rank = i && !cmp(R[i - 1], t) ? R[i - 1].rank : i + 1; });
+  return R;
+}
+function bracket(seeds, need, games) {
+  const series = (round, slot, home, away) => {
+    const s = { round, slot, home, away, hw: 0, aw: 0, winner: null, games: [] };
+    if (home && away) games.forEach(g => {
+      if (!(g.home === home && g.away === away || g.home === away && g.away === home)) return;
+      s.games.push(g);
+      if ((g.h > g.v ? g.home : g.away) === home) s.hw++; else s.aw++;
+      if (!s.winner && Math.max(s.hw, s.aw) >= need) s.winner = s.hw > s.aw ? home : away;
+    });
+    return s;
+  };
+  const rounds = [[[0, 7], [3, 4], [1, 6], [2, 5]].map((p, i) => series(0, i, seeds[p[0]], seeds[p[1]]))];
+  while (rounds[rounds.length - 1].length > 1) {
+    const prev = rounds[rounds.length - 1], next = [];
+    for (let i = 0; i < prev.length; i += 2) next.push(series(rounds.length, i / 2, prev[i].winner, prev[i + 1].winner));
+    rounds.push(next);
+  }
+  return rounds;
+}
+let D,cur,all,play,rounds,R,sug,view=null,edit=null,pair=null,full=false,ask=false,busy=false;
+const HOW={1:'單場定勝負',2:'三戰兩勝',3:'五戰三勝',4:'七戰四勝'},STEP=['八強','四強','總冠軍賽'];
+const API='https://script.google.com/macros/s/AKfycbzmI1RB-DqW0Tyj9UghNfZsv7czb-PqCg1GnmESy-Hlr5sjNDNRI-KTNJhF1UFI0p-iHA/exec',KEY='hoops-key';
+let mine=null;const store={get:()=>{try{return localStorage.getItem(KEY)||mine}catch(_){return mine}},set:v=>{mine=v;try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(_){}}};
+// 寫入才需要密碼。第一次輸入後記在這支手機，密碼不對時重新詢問
+async function rpc(fn,arg){
+  let key=null,note='';
+  if(fn!=='load'){key=store.get();if(!key)key=await askKey(note)}
+  for(;;){
+    const r=await fetch(API,{method:'POST',body:JSON.stringify({fn,arg,key}),credentials:'omit',signal:AbortSignal.timeout(40000)});
+    const v=await r.json();if(v.crash)throw Error('server');
+    if(v.auth){store.set(null);key=await askKey(v.error);continue}
+    if(v.error)throw {known:v.error};
+    if(key)store.set(key);
+    return v;
+  }
+}
+const askKey=note=>new Promise((ok,no)=>{const d=$('gate'),i=$('word');$('gn').textContent=note||'第一次儲存需要密碼，之後這支手機會記住';i.value='';d.returnValue='';d.onclose=()=>{const v=i.value;i.value='';d.returnValue==='ok'&&v?ok(v):no({known:'沒有輸入密碼，還沒儲存'})};d.showModal();i.focus()});
+const winner=g=>g.h>g.v?g.home:g.away,names=()=>D.teams.map(t=>t.name),n1=x=>String(Math.round(x*10)/10);
+const n=t=>t.w+t.l,avg=(t,k)=>n(t)?t[k]/n(t):0,net=t=>avg(t,'f')-avg(t,'a'),sign=x=>(x>0?'+':x<0?'−':'')+n1(Math.abs(x)),pct=t=>n(t)?(t.pct*100).toFixed(0)+'%':'–';
+const parts=no=>{const g=D.games.filter(x=>x.season===no);return {g,play:g.filter(x=>x.stage==='季後賽'),reg:g.filter(x=>x.stage!=='季後賽')}};
+const say=t=>$('msg').textContent=t;
+
+function render(){
+  cur=D.seasons.at(-1);const now=parts(cur.no);all=now.g;play=now.play;
+  rounds=cur.stage==='例行賽'?[]:bracket(cur.seeds,cur.need,play);R=standings(names(),now.reg);
+  const champ=rounds.length&&rounds[2][0].winner,lead=R.filter(t=>t.rank===1);
+  $('done').textContent=`第 ${cur.no} 季 ${cur.stage}，已打 ${rounds.length?play.length:all.length} 場`;
+  $('lead').textContent=champ?champ+'奪冠':rounds.length?(play.length?'季後賽激戰中':'季後賽開打'):!all.length?'新賽季開打':lead.length>1?lead.length+' 隊並列第一':lead[0].name+'暫居第一';
+  sug=suggest();if(edit&&!all.some(g=>g.id===edit.id))edit=null;
+  if(!edit&&!typed())pair=null;
+  board();preview();log();season();fields();
+}
+// 排行、對戰圖與比賽紀錄可以切換到過去的賽季
+function board(){
+  const s=D.seasons.find(x=>x.no===view)||cur,p=parts(s.no),T=standings(names(),p.reg),b=s.stage==='例行賽'?[]:bracket(s.seeds,s.need,p.play);
+  $('rt').textContent=s===cur?'排行榜':`第 ${s.no} 季排行榜`;$('back').hidden=s===cur;
+  const old={};for(const e of $('rank').children)old[e.dataset.t]=e.getBoundingClientRect().top;
+  const pod=T[2]&&T[2].w?T.slice(0,3):[];$('pod').hidden=!pod.length;
+  $('pod').innerHTML=pod.map((t,i)=>`<li class="p${i+1}" style="${tone(t.name)}">${jersey(t.name)}<b>${esc(t.name)}</b><span class="rec">${t.w}-${t.l}</span><small>場均淨勝 ${sign(net(t))}</small><div class="step">${t.rank}</div></li>`).join('');
+  const who=Object.fromEntries(D.teams.map(t=>[t.name,t.players]));
+  $('rank').innerHTML=T.slice(pod.length).map(t=>`<tr data-t="${esc(t.name)}" style="${tone(t.name)}"><td>${n(t)?t.rank:''}<td class="t"><div>${jersey(t.name)}<span><b>${esc(t.name)}</b><small>${who[t.name].map((x,i,a)=>`<span>${esc(x)}${i<a.length-1?'、':''}</span>`).join('')}</small>${n(t)?`<small>場均淨勝 ${sign(net(t))}</small>`:''}</span></div><td>${t.w}-${t.l}<td>${pct(t)}</tr>`).join('');
+  if(!calm.matches)for(const e of $('rank').children){const y=old[e.dataset.t]-e.getBoundingClientRect().top;if(y)e.animate([{transform:`translateY(${y}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.9,.2,1)'})}
+  $('road').hidden=!b.length;if(!b.length)return;
+  $('rule').textContent=`例行賽前 8 名晉級，${HOW[s.need]}${s===cur&&!b[2][0].winner?'，點一組系列賽即可輸入比分':''}`;
+  const row=(x,k)=>{const t=x[k],o=x.winner;return `<div style="${tone(t)}" class="${o?(o===t?'w':'l'):t?'':'q'}"><span class="n">${t?jersey(t)+`<span class="sd">${s.seeds.indexOf(t)+1}</span>`:'<i class="j"></i>'}${esc(t||'待定')}</span><span class="s">${x.home&&x.away?x[k==='home'?'hw':'aw']:''}</span></div>`};
+  $('games').innerHTML='<div class="br">'+b.map((r,i)=>`<section class="col"><h3>${STEP[i]}</h3><div class="r">${r.map(x=>'<div class="cell">'+(s===cur&&x.home&&x.away&&!x.winner?`<button type="button" class="g" data-home="${esc(x.home)}" data-away="${esc(x.away)}">${row(x,'home')+row(x,'away')}</button>`:`<div class="g">${row(x,'home')+row(x,'away')}</div>`)+'</div>').join('')}</div></section>`).join('')+'</div>';
+}
+const meet=(g,a,b)=>g.home===a&&g.away===b||g.home===b&&g.away===a;
+// 例行賽:出賽少的先打、避開剛打完的球隊、少交手的優先、再挑實力接近;季後賽:依輪次輪流推進
+function suggest(){
+  const last=all.at(-1),tired=(a,b)=>last&&[last.home,last.away].some(x=>x===a||x===b)?1:0;
+  const pick=(L,key)=>L.map(x=>[x,key(x)]).sort((x,y)=>{for(let i=0;i<x[1].length;i++)if(x[1][i]!==y[1][i])return x[1][i]-y[1][i];return 0})[0]?.[0];
+  if(rounds.length)return pick(rounds.flat().filter(x=>x.home&&x.away&&!x.winner),x=>[x.round,x.games.length,tired(x.home,x.away),x.slot]);
+  const L=[],mix=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))%9973,cur.no*7);
+  R.forEach((a,i)=>R.slice(i+1).forEach(b=>L.push({home:a.name,away:b.name,a,b})));
+  return pick(L,x=>[n(x.a)+n(x.b),tired(x.home,x.away),all.filter(g=>meet(g,x.home,x.away)).length,Math.abs(net(x.a)-net(x.b)),mix(x.home+x.away)]);
+}
+function preview(){
+  $('duel').innerHTML=sug?[sug.home,sug.away].map(t=>`<div class="side" style="${tone(t)}">${jersey(t)}<b>${esc(t)}</b></div>`).join('<i class="x">VS</i>'):'<div class="end">本季已全部打完</div>';
+  $('tape').replaceChildren();$('see').replaceChildren();$('why').textContent='';if(!sug)return;
+  const T=standings(names(),all),A=T.find(t=>t.name===sug.home),B=T.find(t=>t.name===sug.away),I=[],h2h=all.filter(g=>meet(g,A.name,B.name));
+  const led=(x,y,a,b)=>x===y?`${x}:${y} 平手`:`${x>y?a:b} ${Math.max(x,y)}:${Math.min(x,y)} 領先`;
+  $('why').textContent=rounds.length?`${STEP[sug.round]}第 ${sug.games.length+1} 戰，${sug.games.length?led(sug.hw,sug.aw,A.name,B.name):'系列賽首戰'}，先拿 ${cur.need} 勝${sug.round<2?'晉級':'奪冠'}`
+    :!all.length?'新賽季第一場，各隊都還沒出賽':`兩隊目前各打 ${n(A)} 場和 ${n(B)} 場，${h2h.length?`本季第 ${h2h.length+1} 次交手`:'本季首次交手'}`;
+  if(rounds.length&&Math.max(sug.hw,sug.aw)===cur.need-1&&cur.need>1)I.push([sug.hw===sug.aw?'最後一戰':'賽點',sug.hw===sug.aw?'這場贏的隊伍直接拿下系列賽。':`${sug.hw>sug.aw?A.name:B.name}再贏一場就結束系列賽，對手已無退路。`]);
+  for(const t of [A,B])if(n(t)){
+    const G=all.filter(g=>g.home===t.name||g.away===t.name),res=g=>{const h=g.home===t.name;return `${winner(g)===t.name?'勝':'敗'}${h?g.away:g.home} ${h?g.h:g.v}:${h?g.v:g.h}`};
+    const l=G.at(-1),d=(l.home===t.name?l.h:l.v)-avg(t,'f'),won=winner(l)===t.name;let k=0;for(const g of [...G].reverse()){if((winner(g)===t.name)!==won)break;k++}
+    I.push([t.name+'近況',`${t.w} 勝 ${t.l} 敗${k>1?`，目前 ${k} 連${won?'勝':'敗'}`:''}。近期:${G.slice(-3).reverse().map(res).join('、')}。${n(t)>1&&Math.abs(d)>=1?`上一場得分比場均${d>0?'高':'低'} ${n1(Math.abs(d))} 分，火力${d>0?'上升':'下滑'}。`:''}`]);
+  }
+  if(h2h.length){const w=h2h.filter(g=>winner(g)===A.name).length,l=h2h.at(-1);I.push(['本季交手',`${led(w,h2h.length-w,A.name,B.name)}，上次 ${l.home} ${l.h}:${l.v} ${l.away}。`])}
+  if(n(A)&&n(B)){
+    const at=avg(A,'f')>=avg(B,'f')?A:B,df=avg(A,'a')<=avg(B,'a')?A:B,gap=Math.abs(net(A)-net(B)),up=net(A)>=net(B)?A:B;
+    I.push(['勝負預測',(at!==df?`${at.name}得分較高，${df.name}失分較少，是矛與盾的對決。`:`${at.name}攻守數據都不輸對手。`)+(gap<3?'場均淨勝分非常接近，可能打到最後一球。':`${up.name}場均淨勝分多 ${n1(gap)} 分，較被看好。`)]);
+    $('tape').innerHTML=[['場均得分','f',1],['場均失分','a',-1]].map(([l,k,s])=>{const x=avg(A,k),y=avg(B,k);return `<div><b class="${(x-y)*s>0?'hi':''}">${n1(x)}</b><span>${l}</span><b class="${(y-x)*s>0?'hi':''}">${n1(y)}</b></div>`}).join('');
+  }
+  for(const t of [A,B])if(NOTES[t.name])I.push([t.name+'陣容',NOTES[t.name]]);
+  $('see').innerHTML=I.map(([h,b])=>`<li><b>${esc(h)}</b>${esc(b)}</li>`).join('');
+}
+function log(){
+  const s=D.seasons.find(x=>x.no===view)||cur,G=parts(s.no).g.reverse(),can=g=>s===cur&&(!rounds.length||g.stage==='季後賽');
+  $('recent').hidden=!G.length;$('more').hidden=G.length<=6;$('more').textContent=full?'只看最近':`顯示全部 ${G.length} 場`;
+  $('hint').textContent=s!==cur?`第 ${s.no} 季已封存`:rounds.length?'點季後賽比分可以修改或刪除':'點一場可以修改或刪除';
+  const row=(g,t,x)=>`<div style="${tone(t)}" class="${winner(g)===t?'w':'l'}"><span class="n">${jersey(t)}${esc(t)}</span><span class="s">${x}</span></div>`;
+  $('log').innerHTML=(full?G:G.slice(0,6)).map(g=>{const b=`<span class="cap">${esc(g.stage)}，${esc(g.at.slice(5,16))}</span>`+row(g,g.home,g.h)+row(g,g.away,g.v);return can(g)?`<button type="button" class="g" data-id="${esc(g.id)}">${b}</button>`:`<div class="g">${b}</div>`}).join('');
+}
+function season(){
+  const champ=rounds.length&&rounds[2][0].winner,done=D.seasons.filter(s=>s.champion),b=$('act');
+  $('st').textContent=`第 ${cur.no} 季`;
+  $('sd').textContent=champ?'本季已產生總冠軍':rounds.length?`季後賽進行中，${HOW[cur.need]}`:'例行賽進行中，打到你宣布進入季後賽為止';
+  const ready=R.filter(n).length>=8;
+  if(champ)b.innerHTML=`<div class="champ" style="${tone(champ)}">${jersey(champ)}<div>第 ${cur.no} 季總冠軍<b>${esc(champ)}</b></div></div><div class="box"><p>本季戰績會存進「歷屆戰績」分頁，第 ${cur.no+1} 季從零開始。存檔後本季比分不能再改。</p><button class="cta" type="button" data-do="next">存檔並開始第 ${cur.no+1} 季</button></div>`;
+  else if(rounds.length)b.innerHTML=play.length?'':'<button class="lk" type="button" data-do="cancel" style="padding:0">取消季後賽，回到例行賽</button>';
+  else if(!ask)b.innerHTML=`<button class="cta" type="button" data-do="ask" ${ready?'':'disabled'}>宣布進入季後賽</button>${ready?'':`<p style="margin-top:10px">要有 8 隊打過例行賽才能排季後賽，目前 ${R.filter(n).length} 隊</p>`}`;
+  else{
+    const need=$('need')?.value||'4',o=R.slice(0,8);
+    b.innerHTML=`<div class="box"><p>依目前戰績，前 8 名這樣對戰:</p><ul>${[[0,7],[3,4],[1,6],[2,5]].map(([x,y])=>`<li><span class="sd">${x+1}</span>${jersey(o[x].name)}${esc(o[x].name)}<i>對</i><span class="sd">${y+1}</span>${jersey(o[y].name)}${esc(o[y].name)}</li>`).join('')}</ul><label>系列賽賽制<select id="need">${[4,3,2,1].map(k=>`<option value="${k}">${HOW[k]}</option>`).join('')}</select></label><button class="cta" type="button" data-do="start">確認，季後賽開打</button><button class="lk" type="button" data-do="no">先不要</button></div>`;
+    $('need').value=need;
+  }
+  $('old').hidden=!done.length;
+  $('past').innerHTML=done.reverse().map(s=>`<button type="button" data-no="${s.no}" style="${tone(s.champion)}">${jersey(s.champion)}<span>${esc(s.champion)}<small>第 ${s.no} 季總冠軍，${esc(s.to.slice(0,10))}</small></span></button>`).join('');
+}
+const typed=()=>$('hs').value||$('as').value;
+function fields(){
+  const live=rounds.flat().filter(x=>x.home&&x.away&&!x.winner);
+  if(!pair||!edit&&rounds.length&&!live.some(x=>meet(x,pair[0],pair[1])))pair=sug?[sug.home,sug.away]:null;
+  const lock=!!edit||rounds.length>0;
+  $('cap').textContent=edit?`修改第 ${edit.id.split('-')[1]} 場`:rounds.length?(live.length?'':'本季已打完'):`例行賽第 ${all.length+1} 場`;
+  $('cap').hidden=!edit&&live.length>0;$('pick').hidden=!!edit||!live.length;$('quit').hidden=$('clear').hidden=!edit;
+  $('pick').innerHTML=live.map((x,i)=>`<option value="${i}">${STEP[x.round]}:${esc(x.home)} ${x.hw}:${x.aw} ${esc(x.away)}</option>`).join('');
+  if(pair)$('pick').value=live.findIndex(x=>meet(x,pair[0],pair[1]));
+  for(const [k,i] of [['h',0],['a',1]]){const t=pair?.[i],e=$(k+'n');
+    e.innerHTML=names().map(x=>`<option>${esc(x)}</option>`).join('');e.value=t||'';e.disabled=lock;
+    $(k+'p').style.cssText=tone(t);if($(k+'j').dataset.n!==(t||'')){$(k+'j').dataset.n=t||'';$(k+'j').innerHTML=jersey(t)}}
+  $('form').classList.toggle('off',!pair);$('save').disabled=busy||!pair;$('save').textContent=edit?'儲存修改':'儲存比分';
+}
+function use(p,g){edit=g||null;pair=p;$('hs').value=g?g.h:'';$('as').value=g?g.v:'';say('');fields();$('form').scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});$('hs').focus({preventScroll:true})}
+function slam(w,t){$('win').textContent=w;$('pts').textContent=t;const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+// 所有寫入都走這裡:一次一個動作，失敗時保留輸入內容
+async function send(fn,arg,after){
+  if(!D||busy)return say('正在同步，請稍候再按一次');
+  busy=true;for(const b of document.querySelectorAll('#save,#clear,#act button'))b.disabled=true;say('寫入 Google Sheet 中');
+  try{D=await rpc(fn,arg);busy=false;after();render();stamp()}
+  catch(e){busy=false;const t=e.known||'連線中斷，無法確認是否已寫入，請先按「重新讀取」核對';if(e.known)try{D=await rpc('load');render()}catch(_){}season();fields();say(t);if(fn!=='save'&&fn!=='remove')$('sd').textContent=t}
+  finally{$('clear').disabled=false}
+}
+const stamp=()=>$('sync').textContent='已與 Google Sheet 同步 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+async function refresh(){
+  if(busy)return;busy=true;$('retry').hidden=true;$('sync').textContent='讀取 Google Sheet 中';
+  try{D=await rpc('load');busy=false;render();stamp()}
+  catch(e){busy=false;$('sync').textContent=e.known||'暫時連不上 Google Sheet';if(!D)$('lead').textContent='讀不到戰績'}
+  finally{$('retry').hidden=false}
+}
+const wipe=()=>{edit=null;pair=null;$('hs').value=$('as').value=''};
+$('form').addEventListener('submit',e=>{e.preventDefault();const h=$('hs').value.trim(),v=$('as').value.trim();
+  if(!pair||!D)return say('目前沒有可輸入的比賽');
+  if(!/^\d+$/.test(h)||!/^\d+$/.test(v))return say('請輸入兩隊的整數比分');
+  if(+h===+v)return say('比分不能相同，需要分出勝負');
+  const [a,b]=pair,w=+h>+v?a:b,was=edit;
+  send('save',{id:was?.id,was:was&&[was.h,was.v],season:cur.no,count:all.length,home:a,away:b,h:+h,v:+v},()=>{wipe();view=null;say(`已寫入 Google Sheet:${a} ${+h}:${+v} ${b}`);$('wj').innerHTML=jersey(w);$('flash').style.cssText=tone(w);slam(w+'勝',+h+' : '+ +v)})});
+let sure=0;
+$('clear').addEventListener('click',()=>{if(!edit)return;if(Date.now()-sure>4000){sure=Date.now();return say('再按一次「刪除」，就會刪掉這場比分')}
+  sure=0;const g=edit;send('remove',{id:g.id,was:[g.h,g.v]},()=>{wipe();say(`已刪除 ${g.home} ${g.h}:${g.v} ${g.away}`)})});
+$('quit').addEventListener('click',()=>{wipe();say('');fields()});
+$('pick').addEventListener('change',e=>{const x=rounds.flat().filter(y=>y.home&&y.away&&!y.winner)[e.target.value];pair=[x.home,x.away];say('');fields()});
+for(const i of [0,1])$(i?'an':'hn').addEventListener('change',e=>{const t=e.target.value;if(pair[1-i]===t)pair=[pair[1],pair[0]];else pair[i]=t;pair=[...pair];say('');fields()});
+$('games').addEventListener('click',e=>{const b=e.target.closest('[data-home]');if(b)use([b.dataset.home,b.dataset.away])});
+$('log').addEventListener('click',e=>{const b=e.target.closest('[data-id]'),g=b&&all.find(x=>x.id===b.dataset.id);if(g)use([g.home,g.away],g)});
+$('more').addEventListener('click',()=>{full=!full;log()});
+const show=no=>{view=no===cur.no?null:no;full=false;board();log();$('board').scrollIntoView({behavior:calm.matches?'auto':'smooth'})};
+$('past').addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(b)show(+b.dataset.no)});
+$('back').addEventListener('click',()=>show(cur.no));
+$('act').addEventListener('click',e=>{const d=e.target.closest('[data-do]')?.dataset.do,arg={season:cur.no};
+  if(d==='ask'||d==='no'){ask=d==='ask';season()}
+  if(d==='start')send('startPlayoffs',{...arg,need:+$('need').value},()=>{ask=false;view=null;wipe();say('季後賽開打')});
+  if(d==='cancel')send('cancelPlayoffs',arg,()=>{wipe();say('已回到例行賽')});
+  if(d==='next')send('nextSeason',arg,()=>{wipe();view=null;full=false;say(`第 ${arg.season} 季已存檔`)});
+});
+document.addEventListener('error',e=>{const t=e.target.dataset?.n;if(e.target.tagName==='IMG'&&t){noLogo.add(kit(t)[0]);for(const i of document.querySelectorAll('img[data-n]'))if(i.dataset.n===t)i.parentNode.outerHTML=jersey(t)}},true);
+$('retry').addEventListener('click',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+$('nope').addEventListener('click',()=>$('gate').close());
+refresh();
+}</script></body></html>
